@@ -1,0 +1,41 @@
+# Informe Word entregable (contiene datos personales del estudiante)
+QUIZ_15_ABRIL_*.docx
+
+# Dataset BraTS-PEDs (varios GB, descargar desde el enlace oficial)
+BraTS-PEDs*/
+Training/
+Validation/
+*.nii
+*.nii.gz
+
+# Pesos del modelo (se generan al ejecutar el notebook)
+*.h5
+*.weights.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.coreml
+
+# MLflow artifacts
+mlruns/
+mlartifacts/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Archivos temporales de descripción del docente
+*.rtf
