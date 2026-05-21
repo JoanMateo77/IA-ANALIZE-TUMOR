@@ -1,6 +1,6 @@
 # Análisis de Imágenes de Resonancia Magnética para Detección de Tumores Cerebrales Pediátricos
 
-> **Investigación aplicada en inteligencia artificial médica.** Pipeline reproducible de deep learning que combina transfer learning, MLOps, explicabilidad clínica y despliegue interactivo para clasificación binaria de tumores cerebrales sobre el dataset BraTS-PEDs.
+> **Mi investigación aplicada en inteligencia artificial médica.** Construí un pipeline reproducible de deep learning que combina transfer learning, MLOps, explicabilidad clínica y despliegue interactivo para clasificar tumores cerebrales sobre el dataset BraTS-PEDs.
 
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
@@ -13,11 +13,11 @@
 
 ## 📌 Alcance del proyecto
 
-Este repositorio documenta una investigación práctica sobre el potencial de los **modelos de deep learning aplicados a imágenes médicas** y demuestra cómo un stack abierto — **TensorFlow + Keras + EfficientNet + MLflow + Gradio + Grad-CAM** — habilita un flujo completo de IA biomédica que va desde la ingesta de volúmenes NIfTI crudos hasta una interfaz web interactiva, pasando por seguimiento experimental, técnicas de explicabilidad y validación clínica.
+En este repositorio documento mi investigación práctica sobre el potencial de los **modelos de deep learning aplicados a imágenes médicas**. Demuestro cómo un stack abierto — **TensorFlow + Keras + EfficientNet + MLflow + Gradio + Grad-CAM** — me habilita un flujo completo de IA biomédica que va desde la ingesta de volúmenes NIfTI crudos hasta una interfaz web interactiva, pasando por seguimiento experimental, técnicas de explicabilidad y validación clínica.
 
-El sistema aborda un problema real de alto impacto: la **clasificación binaria de tumores cerebrales pediátricos** sobre el dataset público **BraTS-PEDs** (Brain Tumor Segmentation – Pediatrics), uno de los benchmarks más exigentes en imagen médica por su escasez de muestras, su variabilidad anatómica y la sutileza de las lesiones objetivo.
+Abordo un problema real de alto impacto: la **clasificación binaria de tumores cerebrales pediátricos** sobre el dataset público **BraTS-PEDs** (Brain Tumor Segmentation – Pediatrics), uno de los benchmarks más exigentes en imagen médica por su escasez de muestras, su variabilidad anatómica y la sutileza de las lesiones objetivo.
 
-### ¿Qué capacidades quedan demostradas?
+### ¿Qué capacidades demuestro?
 
 | Capacidad técnica | Aplicación clínica real |
 |---|---|
@@ -28,9 +28,9 @@ El sistema aborda un problema real de alto impacto: la **clasificación binaria 
 | **Balanceo de clases + ajuste de umbral** | Manejo realista de datasets médicos con prevalencia desbalanceada |
 | **Despliegue con Gradio** | Demos interactivas para validación con personal médico no técnico |
 
-### Aportes de investigación
+### Mi aporte de investigación
 
-El cuaderno entregado por el docente sirve de **línea base**. El autor diseña y valida un **bloque de mejora propia** que ataca un patólogo clásico de los modelos sobre datasets desbalanceados — la degeneración a clasificador trivial — combinando dos técnicas estándar de la industria: **ponderación de clases** con `compute_class_weight` y **optimización del umbral de decisión** sobre la curva Precisión-Recall maximizando F1-score. La mejora se valida re-ejecutando las pruebas previas y comparando contra el modelo base, demostrando recuperación de la capacidad de detectar la clase minoritaria sin sacrificar especificidad.
+El cuaderno que entrega el docente lo uso como **línea base**. Sobre ese cuaderno diseño y valido un **bloque de mejora propia** que ataca un patólogo clásico de los modelos sobre datasets desbalanceados — la degeneración a clasificador trivial — combinando dos técnicas estándar de la industria: **ponderación de clases** con `compute_class_weight` y **optimización del umbral de decisión** sobre la curva Precisión-Recall maximizando F1-score. Valido la mejora re-ejecutando las pruebas previas y comparando contra el modelo base; demuestro así que recupero la capacidad de detectar la clase minoritaria sin sacrificar especificidad.
 
 ---
 
@@ -90,7 +90,7 @@ El cuaderno entregado por el docente sirve de **línea base**. El autor diseña 
 └── insertar_imagen.py                                     ← utilitario para inserciones
 ```
 
-> El dataset BraTS-PEDs (varios GB), los pesos generados (`.weights.h5`), los artefactos de MLflow y el informe Word entregable **no se versionan** en GitHub. El dataset se descarga desde el enlace oficial; los pesos y artefactos se regeneran ejecutando el notebook.
+> El dataset BraTS-PEDs (varios GB), los pesos generados (`.weights.h5`), los artefactos de MLflow y mi informe Word entregable los dejo fuera del repo. El dataset hay que descargarlo desde el enlace oficial; los pesos y artefactos los regenero ejecutando el notebook.
 
 ---
 
@@ -126,26 +126,26 @@ python regenerar_documento_final.py
 
 ---
 
-## 🔬 Mejora propia — balanceo de clases + ajuste óptimo de umbral
+## 🔬 Mi mejora propia — balanceo de clases + ajuste óptimo de umbral
 
-El modelo base entrega un comportamiento característico en datasets desbalanceados: **alta accuracy global pero recall cercano a cero en la clase Tumor**, lo que en la práctica clínica significa un sistema inútil porque clasifica como "Sano" prácticamente todos los casos. El bloque de mejora ataca el problema desde dos frentes complementarios:
+Cuando ejecuté el modelo base observé un comportamiento característico en datasets desbalanceados: **alta accuracy global pero recall cercano a cero en la clase Tumor**. En la práctica clínica eso es un sistema inútil porque clasifica como "Sano" prácticamente todos los casos. Para resolverlo diseñé un bloque de mejora que ataca el problema desde dos frentes complementarios:
 
-1. **Ponderación de clases en el entrenamiento** mediante `sklearn.utils.class_weight.compute_class_weight('balanced', ...)`, que incrementa la penalización del modelo cuando falla en la clase minoritaria.
-2. **Optimización del umbral de decisión post-entrenamiento** sobre la curva Precisión-Recall, buscando el punto que maximiza el F1-score (en lugar del umbral por defecto de 0.50, que es subóptimo en datos desbalanceados).
+1. **Pondero las clases en el entrenamiento** usando `sklearn.utils.class_weight.compute_class_weight('balanced', ...)`, lo que incrementa la penalización del modelo cuando falla en la clase minoritaria.
+2. **Optimizo el umbral de decisión post-entrenamiento** sobre la curva Precisión-Recall, eligiendo el punto que maximiza el F1-score (en lugar del umbral por defecto 0.50, que es subóptimo cuando hay desbalance).
 
-Esta combinación es **práctica estándar en la industria de IA médica** y permite recuperar la capacidad de detectar la clase de interés clínico sin requerir cambios arquitectónicos.
+Esta combinación es **práctica estándar en la industria de IA médica** y me permite recuperar la capacidad de detectar la clase de interés clínico sin requerir cambios arquitectónicos.
 
 ---
 
-## 🦋 Conexión con el proyecto integrador SICTL
+## 🦋 Conexión con mi proyecto integrador SICTL
 
-Aunque el caso de uso clínico parece lejano, los principios técnicos demostrados aquí se trasladan directamente al proyecto integrador **SICTL** (Sistema de Identificación y Clasificación Taxonómica de Lepidópteros):
+Aunque el caso de uso clínico parezca lejano, los principios técnicos que demuestro aquí los traslado directamente a mi proyecto integrador **SICTL** (Sistema de Identificación y Clasificación Taxonómica de Lepidópteros):
 
-| En este proyecto | En SICTL |
+| Lo que hago aquí | Lo que haré en SICTL |
 |---|---|
 | Clasificación binaria (Tumor / Sano) | Clasificación multi-clase de especies de mariposas |
 | EfficientNet-B0 sobre slices NIfTI | EfficientNet-B0 / MobileNetV2 sobre fotos RGB |
-| MLflow para experimentos | MLflow para versionado de modelos taxonómicos |
+| MLflow para experimentos | MLflow para versionar mis modelos taxonómicos |
 | Grad-CAM mostrando regiones tumorales | Grad-CAM resaltando patrones alares discriminantes |
 | Persistencia de metadatos por paciente | Colección `avistamientos` en MongoDB Atlas |
 | Gradio para demos médicas | Frontend web del catálogo de especies |
@@ -170,4 +170,4 @@ Aunque el caso de uso clínico parece lejano, los principios técnicos demostrad
 Ingeniería Informática · Universidad Autónoma de Occidente · Cali, Colombia
 Curso: **Bases de Datos II** · Docente: Julián René Muñoz · 15 de abril de 2026
 
-> Este repositorio forma parte del portafolio académico del autor como investigación sobre el potencial de los modelos de deep learning aplicados a imagen médica y sus implicaciones para sistemas de información biológica.
+> Este repositorio hace parte de mi portafolio académico — lo concibo como mi investigación sobre el potencial de los modelos de deep learning aplicados a imagen médica y sus implicaciones para sistemas de información biológica.
